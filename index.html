@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lot="mega">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volante Esperto</title>
+<meta name="claude:search" content="Seletor de dezenas para Mega-Sena, Lotofácil e Quina com filtros estatísticos, calculadora de probabilidade e custo.">
+<meta name="description" content="Seletor de dezenas para Mega-Sena, Lotofácil e Quina com filtros estatísticos, calculadora de probabilidade e custo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Sora:wght@700;800&display=swap">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--soft:#eef2ee;--ink:#12201a;--mut:#5a6b62;--line:#dbe3dd;--ac:#0a7a52;--ac2:#054d34;--on:#fff;--no:#b3362a;--hit:#f5b301;--hi:#fff0bd;--shadow:0 10px 30px -18px rgba(10,40,25,.35)}
+html[data-lot=lf]{--ac:#9b2c86;--ac2:#5d1451}
+html[data-lot=quina]{--ac:#3846b5;--ac2:#1d256b}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1210;--card:#141d19;--soft:#1b2621;--ink:#e9f1ec;--mut:#98aaa0;--line:#27352e;--no:#ff8f7d;--hi:#3d3410;--shadow:none}
+html:root{--ac:#3fd29a;--ac2:#0d5c41;--on:#05160f}html[data-lot=lf]{--ac:#f07ad6;--ac2:#6d1c5f}html[data-lot=quina]{--ac:#93a0ff;--ac2:#27318a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:radial-gradient(120% 140% at 90% -20%,var(--ac) 0,var(--ac2) 60%);color:#fff;padding:16px 16px 64px}
+.wrap{max-width:1100px;margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+nav strong{font:800 1.05rem Sora,system-ui,sans-serif}
+nav a{color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff55;border-radius:99px;padding:7px 16px}
+h1{font:800 clamp(1.8rem,6vw,3rem)/1.1 Sora,system-ui,sans-serif;margin:28px 0 8px;letter-spacing:-.02em}
+header p{margin:0;max-width:36em;opacity:.9}
+main{max-width:1100px;margin:-40px auto 0;padding:0 14px 48px}
+h2{font:700 1.05rem Sora,system-ui,sans-serif;margin:0 0 12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);margin-bottom:16px;box-shadow:var(--shadow);min-width:0}
+.cols{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 18px;font-weight:700}
+button:hover:not(:disabled){border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
+button.big{width:100%;min-height:54px;font-size:1.1rem}
+input,select,textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:100%;min-height:44px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;flex:none;accent-color:var(--ac)}
+input[type=number]{width:110px}textarea{width:100%}
+label{display:inline-flex;gap:8px;align-items:center;margin:0 14px 10px 0}
+.mut{color:var(--mut);font-size:.9rem}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;margin-bottom:16px;box-shadow:var(--shadow)}
+#tabs button{border:0;padding:8px 4px}#tabs button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+#virada{background:var(--hi);border:1px solid var(--hit);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+#grid{display:grid;gap:clamp(3px,1vw,7px);margin:0 auto}
+#grid button{padding:0;min-width:0;min-height:0;aspect-ratio:1;border-radius:50%;background:var(--soft);font-size:clamp(.72rem,2.8vw,.95rem);font-variant-numeric:tabular-nums}
+#grid button.fx{background:var(--ac);border-color:var(--ac);color:var(--on)}
+#grid button.ex{color:var(--no);border-color:var(--no);text-decoration:line-through;background:transparent}
+#filters label{display:flex;margin:0;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+#filters input{margin-top:2px}
+.game{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.balls,.g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.balls span,.g span.d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#e8eee9 45%,#c5d0c8);color:#12201a;box-shadow:inset 0 -2px 4px #0002,0 2px 5px #0003;border:2px solid var(--ac)}
+.g span.d.h{background:var(--hit);border-color:var(--hit)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:14px;padding:12px}.stat small{display:block;color:var(--mut)}.stat b{font:800 1.25rem Sora,system-ui,sans-serif}
+.p{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head b{flex:1;min-width:120px;overflow-wrap:anywhere}.head label{margin:0}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><strong>🍀 Volante Esperto</strong><a href="bolao.html">Meu bolão →</a></nav><h1>Escolha suas dezenas com método</h1><p>Filtros estatísticos, jogos variados e a chance real antes de pagar.</p></div></header>
+<main>
+<div id="virada" hidden></div>
+<div id="tabs"></div>
+<div class="cols">
+<div>
+<section><h2>1. Suas dezenas (opcional)</h2><p class="mut">Toque uma vez para <b>fixar</b>, duas para <b>excluir</b>, três para limpar.</p><div id="grid"></div><p><button id="clear">Limpar</button> <span class="mut" id="marks"></span></p></section>
+<section><h2>2. Filtros</h2><div id="filters"></div><p class="mut" id="share"></p><label>Quantidade de jogos <input type="number" id="qty" min="1" max="50" value="5"></label><button class="pri big" id="gen">🎲 Gerar jogos</button></section>
+</div>
+<div>
+<section id="res"><h2>3. Seus jogos</h2><div id="games"></div><button id="copy" hidden>Copiar jogos</button> <span class="mut" id="msg" role="status"></span></section>
+<section><h2>Probabilidade e custo</h2><label>Dezenas por jogo <select id="m"></select></label><label>Jogos <input type="number" id="n" min="1" max="1000" value="1"></label><div id="odds" class="scroll"></div></section>
+<section><h2>O que os cálculos fazem, e o que não fazem</h2>
+<p><b>Não aumentam a chance.</b> Toda combinação tem a mesma probabilidade, e um sorteio não lembra dos anteriores.</p>
+<p><b>Podem ajudar no valor recebido.</b> Combinações pouco populares (sem só datas, sequências ou desenhos) tendem a dividir o prêmio com menos gente. Não é garantia.</p>
+<p><b>Só mais combinações aumentam a chance</b>, e o custo sobe na mesma proporção.</p>
+<p class="mut">Jogue apenas o que pode perder. Preços podem mudar: confira no canal oficial da Caixa.</p></section>
+</div>
+</div>
+<footer>Site independente, sem vínculo com a Caixa. Somente para maiores de 18 anos.</footer>
+</main>
+<script>
+const L={mega:{nome:"Mega-Sena",N:60,k:6,max:6,cols:10,preco:6,tiers:[6,5,4],run:2},
+lf:{nome:"Lotofácil",N:25,k:15,max:20,cols:5,preco:3.5,tiers:[15,14,13,12,11],run:6},
+quina:{nome:"Quina",N:80,k:5,max:15,cols:10,preco:3,tiers:[5,4,3,2],run:2}};
+const $=id=>document.getElementById(id);
+let S={key:"mega",marks:{mega:{},lf:{},quina:{}},off:{},games:{mega:[],lf:[],quina:[]},qty:5};
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const int=v=>Math.round(v).toLocaleString("pt-BR");
+const pad=n=>String(n).padStart(2,"0");
+function rnd(n){const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
+function sample(pool,q){const p=pool.slice();for(let i=0;i<q;i++){const j=i+rnd(p.length-i);[p[i],p[j]]=[p[j],p[i]]}return p.slice(0,q)}
+function limits(g){const mean=g.k*(g.N+1)/2,sd=Math.sqrt(g.k*(g.N-g.k)*(g.N+1)/12);return[Math.ceil(mean-sd),Math.floor(mean+sd)]}
+function filterList(g){const[a,b]=limits(g),h=Math.floor(g.k/2);const f=[
+["par",`Equilíbrio entre pares e ímpares (${h-1} a ${g.k-h+1} pares)`,x=>{const e=x.filter(n=>n%2==0).length;return e>=h-1&&e<=g.k-h+1}],
+["soma",`Soma na faixa central, de ${a} a ${b} (média ± 1 desvio padrão)`,x=>{const s=x.reduce((p,q)=>p+q,0);return s>=a&&s<=b}],
+["seq",`No máximo ${g.run} números seguidos`,x=>{let r=1;for(let i=1;i<x.length;i++){r=x[i]==x[i-1]+1?r+1:1;if(r>g.run)return false}return true}],
+["vol",g.k==15?"Evitar desenhos: no máximo uma linha ou coluna completa":"Evitar desenhos: no máximo 3 por linha ou coluna do volante",x=>{const r={},c={};x.forEach(n=>{const i=Math.floor((n-1)/g.cols),j=(n-1)%g.cols;r[i]=(r[i]||0)+1;c[j]=(c[j]||0)+1});const v=[...Object.values(r),...Object.values(c)];return g.k==15?v.filter(q=>q==5).length<=1:Math.max(...v)<=3}]];
+if(g.k<15)f.push(["datas","Fugir de datas: pelo menos 2 números acima de 31",x=>x.filter(n=>n>31).length>=2],
+["pa","Evitar saltos iguais (ex.: 05, 10, 15, 20…)",x=>!x.every((n,i)=>i<2||n-x[i-1]==x[1]-x[0])]);
+return f}
+const active=()=>filterList(L[S.key]).filter(f=>!S.off[f[0]]);
+const save=()=>{try{localStorage.setItem("volante",JSON.stringify(S))}catch(e){}};
+
+function share(){const g=L[S.key],f=active(),all=[...Array(g.N)].map((_,i)=>i+1),T=20000;let ok=0;
+for(let t=0;t<T;t++){const x=sample(all,g.k).sort((a,b)=>a-b);if(f.every(z=>z[2](x)))ok++}
+$("share").textContent=`Simulação de ${int(T)} sorteios: cerca de ${Math.round(ok/T*100)}% das combinações passam nos filtros ativos. Os sorteios também caem nesse grupo em cerca de ${Math.round(ok/T*100)}% das vezes, por isso a chance de cada jogo não muda.`}
+
+function grid(){const g=L[S.key],m=S.marks[S.key],el=$("grid");el.style.gridTemplateColumns=`repeat(${g.cols},minmax(0,1fr))`;el.style.maxWidth=g.cols==5?"280px":"none";
+el.innerHTML="";for(let n=1;n<=g.N;n++){const b=document.createElement("button");b.textContent=pad(n);b.className=m[n]||"";b.setAttribute("aria-label",`${n}${m[n]=="fx"?", fixado":m[n]=="ex"?", excluído":""}`);
+b.onclick=()=>{if(!m[n]){if(Object.values(m).filter(v=>v=="fx").length<g.k-1)m[n]="fx";else m[n]="ex"}else if(m[n]=="fx")m[n]="ex";else delete m[n];grid();save();el.children[n-1].focus()};el.appendChild(b)}
+const v=Object.values(m);$("marks").textContent=`${v.filter(x=>x=="fx").length} fixados (máx. ${g.k-1}), ${v.filter(x=>x=="ex").length} excluídos`}
+
+function showGames(){const g=L[S.key],list=S.games[S.key];$("copy").hidden=!list.length;$("msg").textContent="";
+$("games").innerHTML=list.length?list.map((x,i)=>`<div class="game"><div class="mut">Jogo ${i+1} · soma ${x.reduce((a,b)=>a+b,0)} · ${x.filter(n=>n%2==0).length} pares</div><div class="balls">${x.map(n=>`<span>${pad(n)}</span>`).join("")}</div></div>`).join("")+`<p><b>${list.length} ${list.length>1?"jogos":"jogo"}: ${brl(list.length*g.preco)}</b></p>`:'<p class="mut">Nenhum jogo gerado ainda.</p>'}
+
+function generate(){const g=L[S.key],m=S.marks[S.key],f=active(),qty=Math.min(50,Math.max(1,parseInt($("qty").value)||1));$("qty").value=S.qty=qty;
+const fixed=Object.keys(m).filter(n=>m[n]=="fx").map(Number),pool=[];for(let n=1;n<=g.N;n++)if(!m[n])pool.push(n);
+const need=g.k-fixed.length;let out=[];const seen=new Set();
+if(pool.length>=need)for(let i=0;i<qty;i++){let best=null,score=1e9,found=0;
+for(let t=0;t<30000&&found<25;t++){const x=fixed.concat(sample(pool,need)).sort((a,b)=>a-b);if(seen.has(x.join())||!f.every(z=>z[2](x)))continue;found++;
+const s=out.reduce((p,o)=>p+x.filter(n=>o.includes(n)).length**2,0);if(s<score){score=s;best=x}}
+if(!best)break;out.push(best);seen.add(best.join())}
+S.games[S.key]=out;save();showGames();
+if(out.length<qty)$("msg").textContent=`Só foi possível gerar ${out.length} de ${qty} jogos. Desmarque algum filtro ou libere dezenas.`}
+
+function odds(){const g=L[S.key],m=+$("m").value,n=Math.min(1000,Math.max(1,parseInt($("n").value)||1)),total=C(g.N,g.k),cost=C(m,g.k)*g.preco*n;
+const rows=g.tiers.map((h,i)=>{const p=C(m,h)*C(g.N-m,g.k-h)/total;const q=i==0?Math.min(1,p*n):1-Math.pow(1-p,n);
+return`<tr><td>${h} acertos</td><td>${q>=1?"certeza":"1 em "+int(Math.max(1,1/q))}</td><td>${(q*100).toLocaleString("pt-BR",{maximumSignificantDigits:3})}%</td></tr>`}).join("");
+$("odds").innerHTML=`<p>Custo total: <b>${brl(cost)}</b></p><table><tr><th>Faixa</th><th>Chance</th><th>Em %</th></tr>${rows}</table><p class="mut">Prêmio principal: considera jogos sem combinações repetidas. Demais faixas: valor aproximado da chance de ao menos um jogo acertar exatamente essa quantidade.</p>`}
+
+function render(){const g=L[S.key];document.documentElement.dataset.lot=S.key;
+$("tabs").innerHTML="";for(const k in L){const b=document.createElement("button");b.textContent=L[k].nome;b.setAttribute("aria-pressed",k==S.key);b.onclick=()=>{S.key=k;render();save()};$("tabs").appendChild(b)}
+$("filters").innerHTML="";filterList(g).forEach(([id,txt])=>{const l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!S.off[id];c.onchange=()=>{S.off[id]=!c.checked;share();save()};l.append(c,txt);$("filters").appendChild(l)});
+$("m").innerHTML="";for(let i=g.k;i<=g.max;i++)$("m").add(new Option(i,i));
+$("qty").value=S.qty;grid();share();showGames();odds()}
+
+$("gen").onclick=()=>{generate();if(window.matchMedia&&matchMedia("(max-width:879px)").matches)$("res").scrollIntoView({behavior:"smooth"})};
+$("clear").onclick=()=>{S.marks[S.key]={};grid();save()};
+$("m").onchange=$("n").oninput=odds;
+$("copy").onclick=()=>{const t=L[S.key].nome+"\n"+S.games[S.key].map(x=>x.map(pad).join(" ")).join("\n");
+const fail=()=>$("msg").textContent="Não deu para copiar. Selecione os números manualmente.";
+try{navigator.clipboard.writeText(t).then(()=>$("msg").textContent="Copiado.",fail)}catch(e){fail()}};
+
+const now=Date.now(),fim=Date.parse("2026-12-31T22:00:00-03:00");
+if(now<fim){const d=Math.floor((fim-now)/36e5);$("virada").hidden=false;$("virada").innerHTML=`<b>Mega da Virada 2026:</b> apostas até 31/12 às 22h (faltam cerca de ${d} h). Sorteio em 01/01 às 11h. Aba Mega-Sena.`}
+try{const s=JSON.parse(localStorage.getItem("volante"));if(s&&L[s.key])S=Object.assign(S,s)}catch(e){}
+render();
+</script>
+</body>
+</html>
