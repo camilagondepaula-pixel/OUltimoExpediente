@@ -118,7 +118,7 @@ const res=new Set(nums(cfg.res).filter(n=>n>=1&&n<=60));
 const share=ps.length?draw.length*6/ps.length:0,cost=p=>gamesOf(p).length*6+share;
 const mineBets=ps.reduce((s,p)=>s+gamesOf(p).length,0),total=ps.reduce((s,p)=>s+cost(p),0),paid=ps.filter(p=>p.paid).reduce((s,p)=>s+cost(p),0);
 $("totals").replaceChildren(...[["Participantes",ps.length],["Apostas",mineBets+draw.length],["Total",brl(total)],["Falta receber",brl(total-paid)]].map(([k,v])=>{const d=el("div",null,"stat");d.append(el("small",k),el("b",v));return d}));
-$("warn").textContent=ps.length?(draw.length?`Cada pessoa: 3 apostas próprias (R$ 18,00) + ${brl(share)} das apostas do grupo.`:""):"Ninguém registrado ainda.";
+$("warn").textContent=ps.length?(draw.length?`Cada pessoa: 3 apostas próprias (R$ 20,00) + ${brl(share)} das apostas do grupo.`:""):"Ninguém registrado ainda.";
 $("backup").hidden=!!db||!canEdit;
 $("list").replaceChildren(...ps.map(p=>{const d=el("div",null,"p"),h=el("div",null,"head");h.append(el("b",p.name),el("span",brl(cost(p))));
 const lab=el("label"),c=el("input");c.type="checkbox";c.checked=!!p.paid;c.disabled=!canEdit;c.onchange=()=>savePerson({...p,paid:c.checked});lab.append(c," pago");h.append(lab);
