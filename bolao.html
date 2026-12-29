@@ -1,168 +1,399 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-lot="mega">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meu Bolão</title>
-<meta name="claude:search" content="Organizador de bolão de loteria: participantes, dezenas escolhidas, pagamentos e conferência do resultado.">
-<meta name="description" content="Organizador de bolão de loteria: participantes, dezenas escolhidas, pagamentos e conferência do resultado.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Sora:wght@700;800&display=swap">
-<style>
-:root{--bg:#f3f5f2;--card:#fff;--soft:#eef2ee;--ink:#12201a;--mut:#5a6b62;--line:#dbe3dd;--ac:#0a7a52;--ac2:#054d34;--on:#fff;--no:#b3362a;--hit:#f5b301;--hi:#fff0bd;--shadow:0 10px 30px -18px rgba(10,40,25,.35)}
-html[data-lot=lf]{--ac:#9b2c86;--ac2:#5d1451}
-html[data-lot=quina]{--ac:#3846b5;--ac2:#1d256b}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1210;--card:#141d19;--soft:#1b2621;--ink:#e9f1ec;--mut:#98aaa0;--line:#27352e;--no:#ff8f7d;--hi:#3d3410;--shadow:none}
-html:root{--ac:#3fd29a;--ac2:#0d5c41;--on:#05160f}html[data-lot=lf]{--ac:#f07ad6;--ac2:#6d1c5f}html[data-lot=quina]{--ac:#93a0ff;--ac2:#27318a}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
-header{background:radial-gradient(120% 140% at 90% -20%,var(--ac) 0,var(--ac2) 60%);color:#fff;padding:16px 16px 64px}
-.wrap{max-width:1100px;margin:auto}
-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-nav strong{font:800 1.05rem Sora,system-ui,sans-serif}
-nav a{color:#fff;text-decoration:none;font-weight:700;border:1px solid #ffffff55;border-radius:99px;padding:7px 16px}
-h1{font:800 clamp(1.8rem,6vw,3rem)/1.1 Sora,system-ui,sans-serif;margin:28px 0 8px;letter-spacing:-.02em}
-header p{margin:0;max-width:36em;opacity:.9}
-main{max-width:1100px;margin:-40px auto 0;padding:0 14px 48px}
-h2{font:700 1.05rem Sora,system-ui,sans-serif;margin:0 0 12px}
-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);margin-bottom:16px;box-shadow:var(--shadow);min-width:0}
-.cols{display:grid;gap:0 16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:880px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 18px;font-weight:700}
-button:hover:not(:disabled){border-color:var(--ac)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
-button.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
-button.big{width:100%;min-height:54px;font-size:1.1rem}
-input,select,textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:100%;min-height:44px}
-input[type=checkbox]{min-height:0;width:20px;height:20px;flex:none;accent-color:var(--ac)}
-input[type=number]{width:110px}textarea{width:100%}
-label{display:inline-flex;gap:8px;align-items:center;margin:0 14px 10px 0}
-.mut{color:var(--mut);font-size:.9rem}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;margin-bottom:16px;box-shadow:var(--shadow)}
-#tabs button{border:0;padding:8px 4px}#tabs button[aria-pressed=true]{background:var(--ac);color:var(--on)}
-#virada{background:var(--hi);border:1px solid var(--hit);border-radius:16px;padding:12px 16px;margin-bottom:16px}
-#grid{display:grid;gap:clamp(3px,1vw,7px);margin:0 auto}
-#grid button{padding:0;min-width:0;min-height:0;aspect-ratio:1;border-radius:50%;background:var(--soft);font-size:clamp(.72rem,2.8vw,.95rem);font-variant-numeric:tabular-nums}
-#grid button.fx{background:var(--ac);border-color:var(--ac);color:var(--on)}
-#grid button.ex{color:var(--no);border-color:var(--no);text-decoration:line-through;background:transparent}
-#filters label{display:flex;margin:0;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-#filters input{margin-top:2px}
-.game{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px;animation:in .35s ease both}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.balls,.g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-.balls span,.g span.d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-variant-numeric:tabular-nums;background:radial-gradient(circle at 32% 28%,#fff 0 12%,#e8eee9 45%,#c5d0c8);color:#12201a;box-shadow:inset 0 -2px 4px #0002,0 2px 5px #0003;border:2px solid var(--ac)}
-.g span.d.h{background:var(--hit);border-color:var(--hit)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.stat{background:var(--soft);border-radius:14px;padding:12px}.stat small{display:block;color:var(--mut)}.stat b{font:800 1.25rem Sora,system-ui,sans-serif}
-.p{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.head{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.head b{flex:1;min-width:120px;overflow-wrap:anywhere}.head label{margin:0}
-footer{text-align:center;color:var(--mut);font-size:.85rem;padding:8px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu Bolão</title>
+  <meta name="description" content="Organizador de bolão de loteria: participantes, dezenas escolhidas, pagamentos e conferência do resultado.">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <style>
+    :root {
+      --bg: #f3f5f2;
+      --card: #fff;
+      --soft: #eef2ee;
+      --ink: #12201a;
+      --mut: #5a6b62;
+      --line: #dbe3dd;
+      --ac: #0a7a52;
+      --ac2: #054d34;
+      --on: #fff;
+      --no: #b3362a;
+      --hit: #f5b301;
+      --hi: #fff0bd;
+      --shadow: 0 10px 30px -18px rgba(10, 40, 25, .35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1210;
+        --card: #141d19;
+        --soft: #1b2621;
+        --ink: #e9f1ec;
+        --mut: #98aaa0;
+        --line: #27352e;
+        --no: #ff8f7d;
+        --hi: #3d3410;
+        --shadow: none;
+      }
+      html:root {
+        --ac: #3fd29a;
+        --ac2: #0d5c41;
+        --on: #05160f;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 Manrope, system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    header {
+      background: radial-gradient(120% 140% at 90% -20%, var(--ac) 0, var(--ac2) 60%);
+      color: #fff;
+      padding: 16px 16px 64px;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav strong {
+      font: 800 1.05rem Sora, system-ui, sans-serif;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid #ffffff55;
+      border-radius: 99px;
+      padding: 7px 16px;
+    }
+
+    h1 {
+      font: 800 clamp(1.8rem, 6vw, 3rem)/1.1 Sora, system-ui, sans-serif;
+      margin: 28px 0 8px;
+      letter-spacing: -.02em;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 36em;
+      opacity: .9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -40px auto 0;
+      padding: 0 14px 48px;
+    }
+
+    h2 {
+      font: 700 1.05rem Sora, system-ui, sans-serif;
+      margin: 0 0 12px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(14px, 3vw, 24px);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .cols {
+      display: grid;
+      gap: 0 16px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 880px) {
+      .cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+      }
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-weight: 700;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--ac);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--hit);
+      outline-offset: 2px;
+    }
+
+    button.pri {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: var(--on);
+    }
+
+    button.big {
+      width: 100%;
+      min-height: 54px;
+      font-size: 1.1rem;
+    }
+
+    input, select, textarea {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      max-width: 100%;
+      min-height: 44px;
+    }
+
+    input[type=checkbox] {
+      min-height: 0;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      accent-color: var(--ac);
+    }
+
+    textarea {
+      width: 100%;
+    }
+
+    label {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0 14px 10px 0;
+    }
+
+    .mut {
+      color: var(--mut);
+      font-size: .9rem;
+    }
+
+    .g {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .g span.d {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: radial-gradient(circle at 32% 28%, #fff 0 12%, #e8eee9 45%, #c5d0c8);
+      color: #12201a;
+      box-shadow: inset 0 -2px 4px #0002, 0 2px 5px #0003;
+      border: 2px solid var(--ac);
+    }
+
+    .g span.d.h {
+      background: var(--hit);
+      border-color: var(--hit);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--mut);
+    }
+
+    .stat b {
+      font: 800 1.25rem Sora, system-ui, sans-serif;
+    }
+
+    .p {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .head {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .head b {
+      flex: 1;
+      min-width: 120px;
+      overflow-wrap: anywhere;
+    }
+
+    .head label {
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mut);
+      font-size: .85rem;
+      padding: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap"><nav><strong>🍀 Volante Esperto</strong><a href="index.html">← Gerar jogos</a></nav><h1>Meu bolão organizado</h1><p>Quem entrou, o que escolheu, quem pagou e quantos acertou.</p></div></header>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <strong>🍀 Volante Esperto</strong>
+      <a href="index.html">← Gerar jogos</a>
+    </nav>
+    <h1>Meu bolão organizado</h1>
+    <p>Quem entrou, o que escolheu, quem pagou e quantos acertou.</p>
+  </div>
+</header>
+
 <main>
-<div class="cols">
-<div>
-<section><h2>Mega-Sena</h2><label>Concurso <input id="conc" size="8" inputmode="numeric"></label><p class="mut" id="status" role="status">Carregando…</p></section>
-<section id="form"><h2>Adicionar participante</h2><p class="mut">3 apostas de 6 números e mais 2 números para o pote. Total: 20.</p>
-<p><input id="name" maxlength="40" placeholder="Nome" aria-label="Nome" style="width:100%"></p>
-<p><input class="bet" id="a1" placeholder="Aposta 1: 6 números" aria-label="Aposta 1" style="width:100%"></p>
-<p><input class="bet" id="a2" placeholder="Aposta 2: 6 números" aria-label="Aposta 2" style="width:100%"></p>
-<p><input class="bet" id="a3" placeholder="Aposta 3: 6 números" aria-label="Aposta 3" style="width:100%"></p>
-<p><input id="ex" placeholder="2 números para o pote" aria-label="2 números para o pote" style="width:100%"></p>
-<button class="pri big" id="add">Salvar participante</button><p id="err" role="alert" style="color:var(--no);margin:8px 0 0"></p></section>
-<section><h2>Sorteio do pote</h2><div class="g" id="pool"></div><p class="mut" id="poolinfo"></p><button class="pri big" id="draw">🎲 Sortear 3 apostas do grupo</button><div id="drawn"></div></section>
-<section><h2>Conferir resultado</h2><input id="res" placeholder="Digite as dezenas sorteadas" style="width:100%" aria-label="Dezenas sorteadas"><p class="mut" id="resinfo"></p></section>
-</div>
-<div>
-<section><h2>Participantes</h2><div class="stats" id="totals"></div><p class="mut" id="warn"></p><div id="list"></div><button id="copy" class="pri">Copiar resumo para o grupo</button> <span class="mut" id="msg" role="status"></span><textarea id="out" rows="8" hidden readonly aria-label="Resumo"></textarea></section>
-<section id="backup" hidden><h2>Backup</h2><p class="mut">Os dados ficam só neste navegador. Guarde uma cópia ou leve para outro aparelho.</p><textarea id="data" rows="3" aria-label="Texto de backup"></textarea><button id="exp">Gerar backup</button> <button id="imp">Restaurar</button> <span class="mut" id="bmsg" role="status"></span></section>
-<section><h2>Antes de apostar</h2><p>Registrar aqui <b>não faz a aposta</b>. Aposte na lotérica ou no canal oficial da Caixa, envie o comprovante ao grupo e combinem por escrito a divisão do prêmio.</p></section>
-</div>
-</div>
-<footer>Site independente, sem vínculo com a Caixa. Somente para maiores de 18 anos.</footer>
+  <div class="cols">
+    <div>
+      <section>
+        <h2>Mega-Sena</h2>
+        <label>
+          Concurso
+          <input id="conc" size="8" inputmode="numeric">
+        </label>
+        <p class="mut" id="status" role="status">Carregando…</p>
+      </section>
+
+      <section id="form">
+        <h2>Adicionar participante</h2>
+        <p class="mut">3 apostas de 6 números e mais 2 números para o pote. Total: 20 (R$ 20,00).</p>
+        <p><input id="name" maxlength="40" placeholder="Nome" aria-label="Nome" style="width:100%"></p>
+        <p><input class="bet" id="a1" placeholder="Aposta 1: 6 números" aria-label="Aposta 1" style="width:100%"></p>
+        <p><input class="bet" id="a2" placeholder="Aposta 2: 6 números" aria-label="Aposta 2" style="width:100%"></p>
+        <p><input class="bet" id="a3" placeholder="Aposta 3: 6 números" aria-label="Aposta 3" style="width:100%"></p>
+        <p><input id="ex" placeholder="2 números para o pote" aria-label="2 números para o pote" style="width:100%"></p>
+        <button class="pri big" id="add">Salvar participante</button>
+        <p id="err" role="alert" style="color:var(--no); margin:8px 0 0"></p>
+      </section>
+
+      <section>
+        <h2>Sorteio do pote</h2>
+        <div class="g" id="pool"></div>
+        <p class="mut" id="poolinfo"></p>
+        <button class="pri big" id="draw">🎲 Sortear 3 apostas do grupo</button>
+        <div id="drawn"></div>
+      </section>
+
+      <section>
+        <h2>Conferir resultado</h2>
+        <input id="res" placeholder="Digite as dezenas sorteadas" style="width:100%" aria-label="Dezenas sorteadas">
+        <p class="mut" id="resinfo"></p>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h2>Participantes</h2>
+        <div class="stats" id="totals"></div>
+        <p class="mut" id="warn"></p>
+        <div id="list"></div>
+        <button id="copy" class="pri">Copiar resumo para o grupo</button>
+        <span class="mut" id="msg" role="status"></span>
+        <textarea id="out" rows="8" hidden readonly aria-label="Resumo"></textarea>
+      </section>
+
+      <section id="backup" hidden>
+        <h2>Backup</h2>
+        <p class="mut">Os dados ficam só neste navegador. Guarde uma cópia ou leve para outro aparelho.</p>
+        <textarea id="data" rows="3" aria-label="Texto de backup"></textarea>
+        <button id="exp">Gerar backup</button>
+        <button id="imp">Restaurar</button>
+        <span class="mut" id="bmsg" role="status"></span>
+      </section>
+
+      <section>
+        <h2>Antes de apostar</h2>
+        <p>Registrar aqui <b>não faz a aposta</b>. Aposte na lotérica ou no canal oficial da Caixa, envie o comprovante ao grupo e combinem por escrito a divisão do prêmio.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>Site independente, sem vínculo com a Caixa. Somente para maiores de 18 anos.</footer>
 </main>
+
 <script>
-const L={mega:{nome:"Mega-Sena",N:60,k:6,preco:6}};
-const $=id=>document.getElementById(id);
-let cfg={lot:"mega",conc:"",res:"",draw:[]},people=[],db=null,canEdit=false;
-const pad=n=>String(n).padStart(2,"0"),brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const nums=s=>(String(s??"").match(/\d+/g)||[]).map(Number);
-const valid=(x,q)=>x.length==q&&new Set(x).size==q&&x.every(n=>n>=1&&n<=60);
-const gamesOf=p=>Array.isArray(p.games)?p.games.map(s=>nums(s).sort((a,b)=>a-b)):[];
-const drawOf=()=>Array.isArray(cfg.draw)?cfg.draw.map(s=>nums(s)):[];
-const poolAll=()=>mine().flatMap(p=>nums(p.extra));
-const poolSet=()=>[...new Set(poolAll())].sort((a,b)=>a-b);
-function rnd(n){const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
-function makeDraw(){const pool=poolSet(),use={},seen=new Set(),out=[];pool.forEach(n=>use[n]=0);
-for(let t=0;out.length<3&&t<500;t++){const x=pool.map(n=>[use[n],rnd(1e6),n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(v=>v[2]).sort((a,b)=>a-b);
-const key=x.map(pad).join(" ");if(seen.has(key))continue;seen.add(key);x.forEach(n=>use[n]++);out.push(key)}return out}
-const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
-const mine=()=>people.filter(p=>p.lot==cfg.lot).sort((a,b)=>String(a.name).localeCompare(String(b.name),"pt-BR"));
+  const L = {
+    mega: { nome: "Mega-Sena", N: 60, k: 6, preco: 6 }
+  };
 
-async function write(fn){try{await fn();return true}catch(e){$("err").textContent="Não foi possível salvar. Tente de novo.";$("msg").textContent="Não foi possível salvar.";return false}}
-function local(){try{localStorage.setItem("bolao",JSON.stringify({cfg,people}))}catch(e){}}
-async function saveCfg(){if(!canEdit)return;if(db)await write(()=>db.doc("config/main").set({...cfg}));else local()}
-async function savePerson(p){if(db){const{id,...d}=p;return write(()=>db.doc("participantes/"+id).set(d))}
-const i=people.findIndex(q=>q.id==p.id);if(i<0)people.push(p);else people[i]=p;local();render();return true}
-async function remove(id){if(db)await write(()=>db.doc("participantes/"+id).delete());else{people=people.filter(p=>p.id!=id);local();render()}}
+  const $ = id => document.getElementById(id);
+  let cfg = { lot: "mega", conc: "", res: "", draw: [] };
+  let people = [];
+  let db = null;
+  let canEdit = false;
 
-const balls=(x,res)=>{const row=el("div",null,"g");x.forEach(n=>row.append(el("span",pad(n),res.has(n)?"d h":"d")));if(res.size)row.append(el("b",` ${x.filter(n=>res.has(n)).length} acerto(s)`));return row};
-function render(){cfg.lot="mega";const ps=mine(),draw=drawOf();
-for(const k of["conc","res"])if(document.activeElement!=$(k))$(k).value=cfg[k]||"";
-$("conc").disabled=!canEdit;$("form").hidden=!canEdit;$("draw").hidden=!canEdit;
-const res=new Set(nums(cfg.res).filter(n=>n>=1&&n<=60));
-const share=ps.length?draw.length*6/ps.length:0,cost=p=>gamesOf(p).length*6+share;
-const mineBets=ps.reduce((s,p)=>s+gamesOf(p).length,0),total=ps.reduce((s,p)=>s+cost(p),0),paid=ps.filter(p=>p.paid).reduce((s,p)=>s+cost(p),0);
-$("totals").replaceChildren(...[["Participantes",ps.length],["Apostas",mineBets+draw.length],["Total",brl(total)],["Falta receber",brl(total-paid)]].map(([k,v])=>{const d=el("div",null,"stat");d.append(el("small",k),el("b",v));return d}));
-$("warn").textContent=ps.length?(draw.length?`Cada pessoa: 3 apostas próprias (R$ 20,00) + ${brl(share)} das apostas do grupo.`:""):"Ninguém registrado ainda.";
-$("backup").hidden=!!db||!canEdit;
-$("list").replaceChildren(...ps.map(p=>{const d=el("div",null,"p"),h=el("div",null,"head");h.append(el("b",p.name),el("span",brl(cost(p))));
-const lab=el("label"),c=el("input");c.type="checkbox";c.checked=!!p.paid;c.disabled=!canEdit;c.onchange=()=>savePerson({...p,paid:c.checked});lab.append(c," pago");h.append(lab);
-if(canEdit){const b=el("button","Remover");b.onclick=()=>{if(b.dataset.ok)remove(p.id);else{b.dataset.ok=1;b.textContent="Confirmar remoção";setTimeout(()=>{delete b.dataset.ok;b.textContent="Remover"},4000)}};h.append(b)}
-d.append(h);gamesOf(p).forEach(x=>d.append(balls(x,res)));
-if(nums(p.extra).length)d.append(el("small","Para o pote: "+nums(p.extra).map(pad).join(" e "),"mut"));return d}));
-const all=poolAll(),pool=poolSet();
-$("pool").replaceChildren(...pool.map(n=>el("span",pad(n),"d")));
-const stale=draw.some(x=>x.some(n=>!pool.includes(n)));
-$("poolinfo").textContent=pool.length<6?`O pote tem ${pool.length} número(s) diferente(s). São necessários pelo menos 6.`:`${all.length} números no pote, ${pool.length} diferentes.${pool.length<8?" Com tão poucos, pode não dar para montar 3 apostas diferentes ou sem muita repetição.":""}${stale?" Atenção: o pote mudou depois do sorteio. Sorteie de novo.":""}`;
-$("draw").disabled=pool.length<6;
-$("drawn").replaceChildren(...draw.flatMap((x,i)=>[el("p",`Aposta do grupo ${i+1}`,"mut"),balls(x,res)]));
-$("resinfo").textContent=res.size?`${res.size} número(s) informado(s); o sorteio tem 6. Confirme no site oficial da Caixa.`:"Os acertos aparecem destacados nas apostas."}
-
-$("add").onclick=async()=>{const name=$("name").value.trim(),games=["a1","a2","a3"].map(i=>nums($(i).value)),ex=nums($("ex").value);
-if(!name)return $("err").textContent="Escreva o nome.";
-const bad=games.findIndex(x=>!valid(x,6));
-if(bad>=0)return $("err").textContent=`Aposta ${bad+1}: digite 6 números diferentes, de 01 a 60.`;
-if(!valid(ex,2))return $("err").textContent="Pote: digite 2 números diferentes, de 01 a 60.";
-$("err").textContent="";$("add").disabled=true;
-const ok=await savePerson({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,lot:"mega",paid:false,games:games.map(x=>x.sort((a,b)=>a-b).map(pad).join(" ")),extra:ex.map(pad).join(" ")});
-$("add").disabled=false;if(ok)for(const i of["name","a1","a2","a3","ex"])$(i).value=""};
-$("draw").onclick=()=>{const b=$("draw");if(drawOf().length&&!b.dataset.ok){b.dataset.ok=1;b.textContent="Toque de novo para refazer o sorteio";setTimeout(()=>{delete b.dataset.ok;b.textContent="🎲 Sortear 3 apostas do grupo"},4000);return}
-delete b.dataset.ok;b.textContent="🎲 Sortear 3 apostas do grupo";cfg.draw=makeDraw();render();saveCfg()};
-$("conc").onchange=()=>{cfg.conc=$("conc").value;saveCfg()};
-$("res").oninput=()=>{cfg.res=$("res").value;render()};
-$("res").onchange=saveCfg;
-$("copy").onclick=()=>{const f=x=>x.map(pad).join(" "),d=drawOf();const t=`Bolão Mega-Sena${cfg.conc?" - concurso "+cfg.conc:""}\n\n`+mine().map(p=>`${p.name} (${p.paid?"pago":"pendente"})\n`+gamesOf(p).map(f).join("\n")+`\nPote: ${f(nums(p.extra))}`).join("\n\n")+(d.length?"\n\nApostas do grupo\n"+d.map(f).join("\n"):"");
-const fail=()=>{$("out").hidden=false;$("out").value=t;$("out").select();$("msg").textContent="Selecione o texto e copie."};
-try{navigator.clipboard.writeText(t).then(()=>$("msg").textContent="Copiado.",fail)}catch(e){fail()}};
-
-$("exp").onclick=()=>{$("data").value=JSON.stringify({cfg,people});$("data").select();$("bmsg").textContent="Copie o texto e guarde."};
-$("imp").onclick=()=>{try{const s=JSON.parse($("data").value);if(!L[s.cfg.lot]||!Array.isArray(s.people)||!s.people.every(p=>p&&L[p.lot]))throw 0;cfg=s.cfg;people=s.people;local();render();$("bmsg").textContent="Backup restaurado."}catch(e){$("bmsg").textContent="Texto de backup inválido."}};
-async function start(){
-db=window.claude?.use?await window.claude.use("db"):null;
-if(!db){canEdit=true;try{const s=JSON.parse(localStorage.getItem("bolao"));if(s){cfg=s.cfg;people=s.people}}catch(e){}
-$("status").textContent="Modo local: os dados ficam somente neste navegador.";return render()}
-const user=await window.claude.use("user");canEdit=(await user?.isOwner())??false;
-$("status").textContent=canEdit?"Você é o organizador. Os dados ficam salvos nesta página.":"Modo consulta: só o organizador altera os dados.";
-const fail=()=>$("status").textContent="Não foi possível carregar os dados. Recarregue a página.";
-db.doc("config/main").onSnapshot(s=>{if(s.exists)cfg={...cfg,...s.data()};render()},fail);
-db.collection("participantes").onSnapshot(s=>{people=s.docs.map(d=>({...d.data(),id:d.id})).filter(p=>L[p.lot]);render()},fail);
-render()}
-start();
-</script>
-</body>
-</html>
+  const pad = n => String(n).padStart(2, "0");
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const nums = s => (String(s ?? "").match(/\d+/g) || []).map(Number);
+  const valid = (x, q) => x.length == q && new Set(x).size == q && x.every(n => n >= 1 && n <= 60);
+  const gamesOf = p => Array.isArray(p.games) ? p.games.map(s => nums(s).sort((a, b) => a - b)) : [];
+  const drawOf = () => Array.isArray(cfg.draw) ? cfg.draw.map(s => nums(s)) : [];
+  const poolAll = () => mine().flatMap(p => nums(p.extra));
